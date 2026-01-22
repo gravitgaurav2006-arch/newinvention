@@ -1,1 +1,799 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="A product of emergent.sh"/><title>Emergent | Fullstack App</title><script src="https://assets.emergent.sh/scripts/emergent-main.js"></script><script>if(window.self!==window.top){var debugMonitorScript=document.createElement("script");debugMonitorScript.src="https://assets.emergent.sh/scripts/debug-monitor.js",document.head.appendChild(debugMonitorScript),window.tailwind=window.tailwind||{},tailwind.config={corePlugins:{preflight:!1}};var tailwindScript=document.createElement("script");tailwindScript.src="https://cdn.tailwindcss.com",document.head.appendChild(tailwindScript)}</script><script defer="defer" src="/static/js/main.8217823f.js"></script><link href="/static/css/main.f038bc19.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div><a id="emergent-badge" target="_blank" href="https://app.emergent.sh/?utm_source=emergent-badge" style="display:flex!important;align-items:center!important;position:fixed!important;bottom:20px;right:20px;text-decoration:none;padding:6px 10px;font-family:-apple-system,BlinkMacSystemFont,&quot;z-index:9999!important;box-shadow:0 2px 8px rgba(0,0,0,.15)!important;border-radius:8px!important;background-color:#fff!important;border:1px solid rgba(255,255,255,.25)!important"><div style="display:flex;flex-direction:row;align-items:center"><img style="width:20px;height:20px;margin-right:8px" src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4"/><p style="color:#000;font-family:-apple-system,BlinkMacSystemFont,&quot;align-items:center;margin-bottom:0">Made with Emergent</p></div></a><script>!function(e,t){var r,s,o,i;t.__SV||(window.posthog=t,t._i=[],t.init=function(n,a,p){function c(e,t){var r=t.split(".");2==r.length&&(e=e[r[0]],t=r[1]),e[t]=function(){e.push([t].concat(Array.prototype.slice.call(arguments,0)))}}(o=e.createElement("script")).type="text/javascript",o.crossOrigin="anonymous",o.async=!0,o.src=a.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(i=e.getElementsByTagName("script")[0]).parentNode.insertBefore(o,i);var g=t;for(void 0!==p?g=t[p]=[]:p="posthog",g.people=g.people||[],g.toString=function(e){var t="posthog";return"posthog"!==p&&(t+="."+p),e||(t+=" (stub)"),t},g.people.toString=function(){return g.toString(1)+".people (stub)"},r="init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(" "),s=0;s<r.length;s++)c(g,r[s]);t._i.push([n,a,p])},t.__SV=1)}(document,window.posthog||[]),posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs",{api_host:"https://us.i.posthog.com",person_profiles:"identified_only",session_recording:{recordCrossOriginIframes:!0}})</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KIDSEE - The Child Care. A nurturing playschool for children ages 2-5 years in Panchudanga, Adra. Admissions open for April 2026 session.">
+    <title>KIDSEE - The Child Care | Playschool in Adra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-brown: #8B4513;
+            --secondary-red: #8B1A1A;
+            --cream-bg: #F5EDE4;
+            --warm-beige: #E8D5C4;
+            --text-dark: #333;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--white);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--secondary-red);
+        }
+
+        .logo span {
+            color: var(--primary-brown);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-red);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-brown);
+            border-radius: 3px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 5% 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--cream-bg) 0%, var(--warm-beige) 100%);
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            color: var(--secondary-red);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-brown);
+        }
+
+        .hero-content .tagline {
+            font-size: 1.3rem;
+            color: var(--primary-brown);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .admission-badge {
+            display: inline-block;
+            background: var(--secondary-red);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: var(--primary-brown);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary-red);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(139, 26, 26, 0.4);
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .about .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-brown);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .about-card {
+            background: var(--cream-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-card h3 {
+            color: var(--secondary-red);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Activities Section */
+        .activities {
+            padding: 5rem 5%;
+            background: var(--cream-bg);
+        }
+
+        .activities .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .activities .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .activity-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .activity-card .icon {
+            width: 80px;
+            height: 80px;
+            background: var(--warm-beige);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+        }
+
+        .activity-card h3 {
+            color: var(--primary-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Why Choose Us Section */
+        .why-us {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .why-us .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-us .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--cream-bg);
+            border-radius: 15px;
+        }
+
+        .feature-item .check {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .feature-item h4 {
+            color: var(--primary-brown);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--primary-brown) 0%, var(--secondary-red) 100%);
+            color: var(--white);
+        }
+
+        .contact .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact .section-title {
+            color: var(--white);
+        }
+
+        .contact-info {
+            padding: 2rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item .icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            color: var(--text-dark);
+        }
+
+        .contact-form h3 {
+            color: var(--primary-brown);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--warm-beige);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-brown);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: var(--secondary-red);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 26, 26, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-image img {
+                max-width: 400px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact .container {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1rem;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero {
+                padding: 6rem 5% 3rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .admission-badge {
+                display: block;
+                margin-bottom: 0.5rem;
+            }
+
+            .age-badge {
+                margin-left: 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">KIDSEE <span>The Child Care</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#activities">Activities</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="admission-badge">Admissions Open</div>
+                <span class="age-badge">Ages 2-5 Years</span>
+                <h1>Welcome to <span>KIDSEE</span></h1>
+                <p class="tagline">Childhood learning should be active, joyful and filled with movement</p>
+                <p>Give your child the best start in life at our nurturing playschool. Our new session begins in <strong>April 2026</strong> with limited seats available.</p>
+                <a href="#contact" class="cta-button">Enquire Now</a>
+            </div>
+            <div class="hero-image">
+                <img src="images/poster.jpg" alt="KIDSEE Playschool - Admissions Open for April 2026">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Why Parents Trust KIDSEE</h2>
+            <p class="section-subtitle">We believe every child deserves a joyful beginning. Our caring environment nurtures curiosity, creativity, and confidence in young minds.</p>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="icon">&#127891;</div>
+                    <h3>Learning Through Play</h3>
+                    <p>Our curriculum is designed around play-based learning, making education fun and engaging for little ones.</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon">&#128106;</div>
+                    <h3>Caring Teachers</h3>
+                    <p>Our experienced and trained staff provides a warm, safe environment where every child feels loved and supported.</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon">&#127793;</div>
+                    <h3>Holistic Development</h3>
+                    <p>We focus on cognitive, physical, social, and emotional development to prepare children for their future.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="activities" id="activities">
+        <div class="container">
+            <h2 class="section-title">Fun Activities at KIDSEE</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="icon">&#9917;</div>
+                    <h3>Sports & Games</h3>
+                    <p>Physical activities that build strength, coordination, and teamwork skills.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="icon">&#127926;</div>
+                    <h3>Music & Dance</h3>
+                    <p>Express creativity through rhythm, movement, and musical exploration.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="icon">&#127795;</div>
+                    <h3>Outdoor Activities</h3>
+                    <p>Fresh air adventures that connect children with nature and the outdoors.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="icon">&#128270;</div>
+                    <h3>Field Exploration</h3>
+                    <p>Educational trips that spark curiosity and make learning come alive.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="icon">&#127912;</div>
+                    <h3>Creative Arts</h3>
+                    <p>Painting, crafts, and artistic activities that encourage imagination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <h2 class="section-title">What Makes KIDSEE Special</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="check">&#10003;</div>
+                    <div>
+                        <h4>Safe & Secure Environment</h4>
+                        <p>Your child's safety is our top priority with secure premises and trained supervision.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="check">&#10003;</div>
+                    <div>
+                        <h4>Small Class Sizes</h4>
+                        <p>Individual attention for every child with optimal teacher-to-student ratios.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="check">&#10003;</div>
+                    <div>
+                        <h4>Age-Appropriate Curriculum</h4>
+                        <p>Carefully designed activities suited for children aged 2-5 years.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="check">&#10003;</div>
+                    <div>
+                        <h4>Regular Parent Updates</h4>
+                        <p>Stay connected with your child's progress through regular communication.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="check">&#10003;</div>
+                    <div>
+                        <h4>Nutritious Snacks</h4>
+                        <p>Healthy and hygienic food options to keep little ones energized.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="check">&#10003;</div>
+                    <div>
+                        <h4>Convenient Location</h4>
+                        <p>Easy to reach location in Panchudanga, Adra with ample parking space.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-info">
+                <h2 class="section-title">Get In Touch</h2>
+                <p style="margin-bottom: 2rem;">Have questions? Want to visit our playschool? Contact us today!</p>
+
+                <div class="contact-item">
+                    <div class="icon">&#128205;</div>
+                    <div>
+                        <h4>Our Location</h4>
+                        <p>Beside Church, Panchudanga<br>Adra 723121</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon">&#128222;</div>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p>
+                            <a href="tel:+918293972389">+91 82939 72389</a><br>
+                            <a href="tel:+917001342688">+91 70013 42688</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon">&#128337;</div>
+                    <div>
+                        <h4>School Hours</h4>
+                        <p>Monday - Saturday<br>9:00 AM - 1:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Enquiry Form</h3>
+                <form name="admission-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                    <input type="hidden" name="form-name" value="admission-enquiry">
+                    <p hidden>
+                        <label>Don't fill this out: <input name="bot-field"></label>
+                    </p>
+                    <div class="form-group">
+                        <label for="parent-name">Parent's Name</label>
+                        <input type="text" id="parent-name" name="parent-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="child-name">Child's Name</label>
+                        <input type="text" id="child-name" name="child-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="child-age">Child's Age</label>
+                        <select id="child-age" name="child-age" required>
+                            <option value="">Select Age</option>
+                            <option value="2 years">2 Years</option>
+                            <option value="3 years">3 Years</option>
+                            <option value="4 years">4 Years</option>
+                            <option value="5 years">5 Years</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message (Optional)</label>
+                        <textarea id="message" name="message" placeholder="Any questions or specific requirements?"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Enquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 KIDSEE - The Child Care. All rights reserved.</p>
+        <p>Where Every Child's Journey Begins</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu after clicking
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
