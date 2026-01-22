@@ -3,17 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="KIDSEE - The Child Care. A nurturing playschool for children ages 2-5 years in Panchudanga, Adra. Admissions open for April 2026 session.">
-    <title>KIDSEE - The Child Care | Playschool in Adra</title>
+    <meta name="description" content="KIDSEE - The Child Care. A nurturing playschool for children ages 2-5 years in Adra. Admissions open for April 2026 session. Active, joyful learning filled with movement.">
+    <title>KIDSEE - The Child Care | Playschool in Adra | Admissions Open</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-brown: #8B4513;
-            --secondary-red: #8B1A1A;
-            --cream-bg: #F5EDE4;
-            --warm-beige: #E8D5C4;
+            --primary-orange: #FF6B35;
+            --primary-purple: #7B2D8E;
+            --primary-blue: #2196F3;
+            --primary-green: #4CAF50;
+            --primary-pink: #E91E63;
+            --primary-yellow: #FFD54F;
+            --secondary-red: #E53935;
+            --cream-bg: #FFF8F0;
+            --warm-beige: #FFE8D6;
             --text-dark: #333;
             --white: #fff;
         }
@@ -57,11 +62,11 @@
         .logo {
             font-family: 'Fredoka One', cursive;
             font-size: 1.8rem;
-            color: var(--secondary-red);
+            color: var(--primary-orange);
         }
 
         .logo span {
-            color: var(--primary-brown);
+            color: var(--primary-purple);
         }
 
         .nav-links {
@@ -78,7 +83,7 @@
         }
 
         .nav-links a:hover {
-            color: var(--secondary-red);
+            color: var(--primary-orange);
         }
 
         .mobile-menu {
@@ -91,7 +96,7 @@
         .mobile-menu span {
             width: 25px;
             height: 3px;
-            background-color: var(--primary-brown);
+            background-color: var(--primary-orange);
             border-radius: 3px;
         }
 
@@ -102,7 +107,40 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, var(--cream-bg) 0%, var(--warm-beige) 100%);
+            background: linear-gradient(135deg, var(--cream-bg) 0%, var(--warm-beige) 50%, #FFE0B2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            width: 100px;
+            height: 100px;
+            background: var(--primary-yellow);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 15%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
         }
 
         .hero .container {
@@ -111,86 +149,143 @@
             gap: 3rem;
             max-width: 1200px;
             align-items: center;
+            position: relative;
+            z-index: 1;
         }
 
         .hero-content h1 {
-            font-size: 3rem;
-            color: var(--secondary-red);
+            font-size: 3.2rem;
+            color: var(--primary-purple);
             margin-bottom: 1rem;
+            line-height: 1.2;
         }
 
         .hero-content h1 span {
-            color: var(--primary-brown);
+            color: var(--primary-orange);
+            display: block;
         }
 
         .hero-content .tagline {
-            font-size: 1.3rem;
-            color: var(--primary-brown);
+            font-size: 1.4rem;
+            color: var(--primary-purple);
             margin-bottom: 1.5rem;
-            font-weight: 600;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary-orange), var(--primary-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .hero-content p {
             font-size: 1.1rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
         }
 
         .admission-badge {
             display: inline-block;
-            background: var(--secondary-red);
+            background: linear-gradient(135deg, var(--secondary-red), var(--primary-pink));
             color: var(--white);
             padding: 1rem 2rem;
-            border-radius: 10px;
+            border-radius: 50px;
             font-weight: 700;
             font-size: 1.1rem;
-            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
 
         .age-badge {
             display: inline-block;
-            background: var(--primary-brown);
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
             color: var(--white);
-            padding: 0.5rem 1.5rem;
-            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
             font-weight: 600;
-            margin-left: 1rem;
+            box-shadow: 0 4px 15px rgba(123, 45, 142, 0.3);
+        }
+
+        .session-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-green), #2E7D32);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
         }
 
         .hero-image {
             text-align: center;
+            position: relative;
         }
 
         .hero-image img {
             max-width: 100%;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border: 5px solid var(--white);
         }
 
         .cta-button {
             display: inline-block;
-            background: var(--secondary-red);
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-red));
             color: var(--white);
-            padding: 1rem 2.5rem;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 0.5rem;
+            margin-right: 1rem;
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.5);
+        }
+
+        .cta-button-secondary {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary-purple);
+            padding: 1.2rem 2.5rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
             font-size: 1.1rem;
             transition: transform 0.3s, box-shadow 0.3s;
-            margin-top: 1rem;
+            margin-top: 0.5rem;
+            border: 3px solid var(--primary-purple);
         }
 
-        .cta-button:hover {
+        .cta-button-secondary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 5px 20px rgba(139, 26, 26, 0.4);
+            box-shadow: 0 5px 20px rgba(123, 45, 142, 0.3);
+            background: var(--primary-purple);
+            color: var(--white);
         }
 
-        /* About Section */
-        .about {
+        /* Welcome/About Section */
+        .welcome {
             padding: 5rem 5%;
             background: var(--white);
+            position: relative;
         }
 
-        .about .container {
+        .welcome .container {
             max-width: 1200px;
             margin: 0 auto;
             text-align: center;
@@ -198,42 +293,138 @@
 
         .section-title {
             font-size: 2.5rem;
-            color: var(--primary-brown);
+            color: var(--primary-purple);
             margin-bottom: 1rem;
         }
 
-        .section-subtitle {
-            font-size: 1.2rem;
-            color: var(--text-dark);
-            max-width: 700px;
-            margin: 0 auto 3rem;
+        .section-title span {
+            color: var(--primary-orange);
         }
 
-        .about-content {
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .philosophy-box {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            padding: 2.5rem;
+            border-radius: 25px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .philosophy-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 8rem;
+            color: var(--primary-orange);
+            opacity: 0.2;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        .philosophy-box p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-content {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 2rem;
         }
 
-        .about-card {
-            background: var(--cream-bg);
+        .welcome-card {
+            background: linear-gradient(135deg, var(--cream-bg), var(--warm-beige));
+            padding: 2.5rem 2rem;
+            border-radius: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .welcome-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .welcome-card:nth-child(1) { border-color: var(--primary-orange); }
+        .welcome-card:nth-child(2) { border-color: var(--primary-blue); }
+        .welcome-card:nth-child(3) { border-color: var(--primary-green); }
+
+        .welcome-card .icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .welcome-card h3 {
+            color: var(--primary-purple);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .welcome-card p {
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        /* Illustrations Section */
+        .illustrations {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #E3F2FD, #F3E5F5);
+            overflow: hidden;
+        }
+
+        .illustrations .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .illustrations .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .illustration-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .illustration-card {
+            background: var(--white);
+            border-radius: 25px;
             padding: 2rem;
-            border-radius: 15px;
+            text-align: center;
             transition: transform 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
         }
 
-        .about-card:hover {
-            transform: translateY(-5px);
+        .illustration-card:hover {
+            transform: scale(1.05);
         }
 
-        .about-card .icon {
-            font-size: 3rem;
+        .illustration-card svg {
+            width: 120px;
+            height: 120px;
             margin-bottom: 1rem;
         }
 
-        .about-card h3 {
-            color: var(--secondary-red);
-            margin-bottom: 0.5rem;
+        .illustration-card h4 {
+            color: var(--primary-purple);
+            font-size: 1.1rem;
         }
 
         /* Activities Section */
@@ -254,38 +445,141 @@
 
         .activities-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
         }
 
         .activity-card {
             background: var(--white);
-            padding: 2rem;
-            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            border-radius: 25px;
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
         }
 
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+        }
+
+        .activity-card:nth-child(1)::before { background: linear-gradient(90deg, var(--primary-orange), var(--secondary-red)); }
+        .activity-card:nth-child(2)::before { background: linear-gradient(90deg, var(--primary-pink), var(--primary-purple)); }
+        .activity-card:nth-child(3)::before { background: linear-gradient(90deg, var(--primary-green), #2E7D32); }
+        .activity-card:nth-child(4)::before { background: linear-gradient(90deg, var(--primary-blue), #1565C0); }
+        .activity-card:nth-child(5)::before { background: linear-gradient(90deg, var(--primary-yellow), var(--primary-orange)); }
+
         .activity-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
         }
 
         .activity-card .icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--warm-beige), var(--cream-bg));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .activity-card .icon svg {
+            width: 60px;
+            height: 60px;
+        }
+
+        .activity-card h3 {
+            color: var(--primary-purple);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .activity-card p {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Admissions Section */
+        .admissions {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, #5E35B1 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .admissions .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .admissions .section-title {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .admissions-highlight {
+            background: rgba(255,255,255,0.15);
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .admissions-highlight h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-yellow);
+        }
+
+        .admissions-details {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .admission-item {
+            text-align: center;
+        }
+
+        .admission-item .icon-circle {
             width: 80px;
             height: 80px;
-            background: var(--warm-beige);
+            background: rgba(255,255,255,0.2);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 1rem;
-            font-size: 2.5rem;
+            font-size: 2rem;
         }
 
-        .activity-card h3 {
-            color: var(--primary-brown);
-            margin-bottom: 0.5rem;
+        .admission-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: var(--primary-yellow);
+        }
+
+        .admission-item p {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .admissions .cta-button {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-red));
+            font-size: 1.3rem;
+            padding: 1.5rem 3.5rem;
         }
 
         /* Why Choose Us Section */
@@ -312,16 +606,21 @@
 
         .feature-item {
             display: flex;
-            gap: 1rem;
-            padding: 1.5rem;
-            background: var(--cream-bg);
-            border-radius: 15px;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--cream-bg), var(--warm-beige));
+            border-radius: 20px;
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
         }
 
         .feature-item .check {
-            width: 40px;
-            height: 40px;
-            background: var(--secondary-red);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-green), #2E7D32);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -329,17 +628,23 @@
             color: var(--white);
             font-size: 1.5rem;
             flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
         }
 
         .feature-item h4 {
-            color: var(--primary-brown);
-            margin-bottom: 0.3rem;
+            color: var(--primary-purple);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .feature-item p {
+            color: var(--text-dark);
         }
 
         /* Contact Section */
         .contact {
             padding: 5rem 5%;
-            background: linear-gradient(135deg, var(--primary-brown) 0%, var(--secondary-red) 100%);
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-red) 100%);
             color: var(--white);
         }
 
@@ -359,16 +664,26 @@
             padding: 2rem 0;
         }
 
+        .contact-intro {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
         .contact-item {
             display: flex;
             align-items: flex-start;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
         }
 
         .contact-item .icon {
-            width: 50px;
-            height: 50px;
+            width: 60px;
+            height: 60px;
             background: rgba(255,255,255,0.2);
             border-radius: 50%;
             display: flex;
@@ -379,29 +694,56 @@
         }
 
         .contact-item h4 {
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item p, .contact-item a {
+            font-size: 1.05rem;
         }
 
         .contact-item a {
             color: var(--white);
             text-decoration: none;
+            transition: opacity 0.3s;
         }
 
         .contact-item a:hover {
             text-decoration: underline;
+            opacity: 0.9;
+        }
+
+        .website-link {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary-orange);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .website-link:hover {
+            transform: scale(1.05);
+            text-decoration: none;
+            opacity: 1;
         }
 
         .contact-form {
             background: var(--white);
             padding: 2.5rem;
-            border-radius: 20px;
+            border-radius: 25px;
             color: var(--text-dark);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
         }
 
         .contact-form h3 {
-            color: var(--primary-brown);
+            color: var(--primary-purple);
             margin-bottom: 1.5rem;
             font-size: 1.5rem;
+            text-align: center;
         }
 
         .form-group {
@@ -412,25 +754,27 @@
             display: block;
             margin-bottom: 0.5rem;
             font-weight: 600;
+            color: var(--primary-purple);
         }
 
         .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 0.8rem 1rem;
+            padding: 1rem 1.2rem;
             border: 2px solid var(--warm-beige);
-            border-radius: 10px;
+            border-radius: 12px;
             font-family: inherit;
             font-size: 1rem;
-            transition: border-color 0.3s;
+            transition: border-color 0.3s, box-shadow 0.3s;
         }
 
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: var(--primary-brown);
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
         }
 
         .form-group textarea {
@@ -439,13 +783,13 @@
         }
 
         .submit-btn {
-            background: var(--secondary-red);
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-red));
             color: var(--white);
-            padding: 1rem 2rem;
+            padding: 1.2rem 2rem;
             border: none;
             border-radius: 50px;
             font-family: inherit;
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 700;
             cursor: pointer;
             width: 100%;
@@ -454,19 +798,61 @@
 
         .submit-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(139, 26, 26, 0.4);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
         }
 
         /* Footer */
         footer {
-            background: var(--text-dark);
+            background: linear-gradient(135deg, #2D2D2D, #1A1A1A);
             color: var(--white);
-            padding: 2rem 5%;
+            padding: 3rem 5% 2rem;
             text-align: center;
         }
 
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--primary-yellow);
+        }
+
+        .footer-tagline {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-yellow);
+        }
+
+        .social-cta {
+            margin-bottom: 2rem;
+        }
+
+        .social-cta a {
+            display: inline-block;
+            background: var(--primary-orange);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .social-cta a:hover {
+            transform: scale(1.05);
+        }
+
         footer p {
-            opacity: 0.8;
+            opacity: 0.7;
+            font-size: 0.95rem;
         }
 
         /* Responsive Styles */
@@ -488,8 +874,12 @@
                 max-width: 400px;
             }
 
-            .about-content {
+            .welcome-content {
                 grid-template-columns: 1fr;
+            }
+
+            .illustration-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
 
             .contact .container {
@@ -498,6 +888,10 @@
 
             .features-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .admissions-details {
+                gap: 2rem;
             }
         }
 
@@ -531,17 +925,48 @@
                 font-size: 2rem;
             }
 
-            .admission-badge {
-                display: block;
-                margin-bottom: 0.5rem;
+            .badge-container {
+                justify-content: center;
             }
 
-            .age-badge {
-                margin-left: 0;
+            .admission-badge, .age-badge, .session-badge {
+                display: block;
+                width: 100%;
+                text-align: center;
             }
 
             .section-title {
                 font-size: 2rem;
+            }
+
+            .illustration-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .illustration-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .illustration-card svg {
+                width: 80px;
+                height: 80px;
+            }
+
+            .cta-button, .cta-button-secondary {
+                display: block;
+                width: 100%;
+                text-align: center;
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+
+            .admissions .section-title {
+                font-size: 2.2rem;
+            }
+
+            .admissions-highlight h3 {
+                font-size: 1.5rem;
             }
         }
     </style>
@@ -553,9 +978,9 @@
             <div class="logo">KIDSEE <span>The Child Care</span></div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#activities">Activities</a></li>
-                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#welcome">About Us</a></li>
+                <li><a href="#activities">Programs</a></li>
+                <li><a href="#admissions">Admissions</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="mobile-menu" onclick="toggleMenu()">
@@ -570,39 +995,161 @@
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-content">
-                <div class="admission-badge">Admissions Open</div>
-                <span class="age-badge">Ages 2-5 Years</span>
+                <div class="badge-container">
+                    <div class="admission-badge">Admissions Open!</div>
+                    <span class="age-badge">Ages 2-5 Years</span>
+                    <span class="session-badge">April 2026 Session</span>
+                </div>
                 <h1>Welcome to <span>KIDSEE</span></h1>
-                <p class="tagline">Childhood learning should be active, joyful and filled with movement</p>
-                <p>Give your child the best start in life at our nurturing playschool. Our new session begins in <strong>April 2026</strong> with limited seats available.</p>
-                <a href="#contact" class="cta-button">Enquire Now</a>
+                <p class="tagline">Where childhood learning is active, joyful, and filled with movement!</p>
+                <p>Give your child the best start in life at our vibrant playschool where every day is an adventure of discovery, creativity, and fun. Our new session begins <strong>April 2026</strong> with limited seats available.</p>
+                <a href="#contact" class="cta-button">Enroll Now</a>
+                <a href="tel:+918293972389" class="cta-button-secondary">Call Us Today</a>
             </div>
             <div class="hero-image">
-                <img src="images/poster.jpg" alt="KIDSEE Playschool - Admissions Open for April 2026">
+                <img src="images/poster.jpg" alt="KIDSEE Playschool - Happy children learning through play">
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
+    <!-- Welcome Section -->
+    <section class="welcome" id="welcome">
         <div class="container">
-            <h2 class="section-title">Why Parents Trust KIDSEE</h2>
-            <p class="section-subtitle">We believe every child deserves a joyful beginning. Our caring environment nurtures curiosity, creativity, and confidence in young minds.</p>
-            <div class="about-content">
-                <div class="about-card">
-                    <div class="icon">&#127891;</div>
+            <h2 class="section-title">Why Choose <span>KIDSEE?</span></h2>
+
+            <div class="philosophy-box">
+                <p>At KIDSEE, we believe that childhood learning should be active, joyful, and filled with movement. Every child deserves to explore, play, and grow in a nurturing environment that celebrates their natural curiosity.</p>
+            </div>
+
+            <p class="section-subtitle">We create magical learning experiences where children discover the world through play, movement, and creative exploration. Our caring teachers guide each child on their unique journey of growth.</p>
+
+            <div class="welcome-content">
+                <div class="welcome-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="25" r="15" fill="#FF6B35"/>
+                            <path d="M50 45C35 45 25 55 25 70V90H75V70C75 55 65 45 50 45Z" fill="#FF6B35"/>
+                            <circle cx="80" cy="55" r="10" fill="#7B2D8E"/>
+                            <path d="M80 68C70 68 65 75 65 85V95H95V85C95 75 90 68 80 68Z" fill="#7B2D8E"/>
+                            <circle cx="20" cy="55" r="10" fill="#4CAF50"/>
+                            <path d="M20 68C10 68 5 75 5 85V95H35V85C35 75 30 68 20 68Z" fill="#4CAF50"/>
+                        </svg>
+                    </div>
                     <h3>Learning Through Play</h3>
-                    <p>Our curriculum is designed around play-based learning, making education fun and engaging for little ones.</p>
+                    <p>Our play-based curriculum makes education exciting! Children learn best when they're having fun, exploring, and moving their bodies.</p>
                 </div>
-                <div class="about-card">
-                    <div class="icon">&#128106;</div>
+                <div class="welcome-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="30" r="20" fill="#FFD54F"/>
+                            <circle cx="42" cy="27" r="3" fill="#333"/>
+                            <circle cx="58" cy="27" r="3" fill="#333"/>
+                            <path d="M42 37C42 37 46 42 50 42C54 42 58 37 58 37" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M50 50C30 50 20 65 20 80V95H80V80C80 65 70 50 50 50Z" fill="#2196F3"/>
+                            <path d="M35 60L50 75L65 60" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
                     <h3>Caring Teachers</h3>
-                    <p>Our experienced and trained staff provides a warm, safe environment where every child feels loved and supported.</p>
+                    <p>Our experienced and loving teachers create a safe, warm environment where every child feels valued, supported, and encouraged.</p>
                 </div>
-                <div class="about-card">
-                    <div class="icon">&#127793;</div>
+                <div class="welcome-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="50" r="25" fill="#E91E63"/>
+                            <circle cx="70" cy="50" r="25" fill="#4CAF50"/>
+                            <circle cx="50" cy="30" r="25" fill="#2196F3"/>
+                            <circle cx="50" cy="50" r="15" fill="#FFD54F"/>
+                            <text x="50" y="55" text-anchor="middle" fill="#333" font-size="12" font-weight="bold">360°</text>
+                        </svg>
+                    </div>
                     <h3>Holistic Development</h3>
-                    <p>We focus on cognitive, physical, social, and emotional development to prepare children for their future.</p>
+                    <p>We nurture the whole child - cognitive, physical, social, and emotional growth - preparing them for a bright and confident future.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Playful Illustrations Section -->
+    <section class="illustrations">
+        <div class="container">
+            <h2 class="section-title">A Day at <span>KIDSEE</span></h2>
+            <div class="illustration-grid">
+                <div class="illustration-card">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Child Reading -->
+                        <circle cx="60" cy="35" r="18" fill="#FFD54F"/>
+                        <circle cx="54" cy="32" r="2.5" fill="#333"/>
+                        <circle cx="66" cy="32" r="2.5" fill="#333"/>
+                        <path d="M55 40C55 40 58 44 60 44C62 44 65 40 65 40" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M60 53C45 53 35 63 35 78V105H85V78C85 63 75 53 60 53Z" fill="#E91E63"/>
+                        <!-- Book -->
+                        <rect x="40" y="75" width="40" height="30" rx="2" fill="#4CAF50"/>
+                        <rect x="58" y="75" width="4" height="30" fill="#2E7D32"/>
+                        <line x1="45" y1="82" x2="55" y2="82" stroke="#fff" stroke-width="2"/>
+                        <line x1="45" y1="88" x2="55" y2="88" stroke="#fff" stroke-width="2"/>
+                        <line x1="65" y1="82" x2="75" y2="82" stroke="#fff" stroke-width="2"/>
+                        <line x1="65" y1="88" x2="75" y2="88" stroke="#fff" stroke-width="2"/>
+                    </svg>
+                    <h4>Reading Time</h4>
+                </div>
+                <div class="illustration-card">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Child Dancing -->
+                        <circle cx="60" cy="30" r="18" fill="#FFD54F"/>
+                        <circle cx="54" cy="27" r="2.5" fill="#333"/>
+                        <circle cx="66" cy="27" r="2.5" fill="#333"/>
+                        <path d="M54 36C54 36 57 42 60 42C63 42 66 36 66 36" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M60 48C48 48 42 56 42 68V85" stroke="#7B2D8E" stroke-width="16" stroke-linecap="round"/>
+                        <!-- Arms up dancing -->
+                        <path d="M42 60L25 45" stroke="#7B2D8E" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M78 60L95 45" stroke="#7B2D8E" stroke-width="8" stroke-linecap="round"/>
+                        <!-- Legs dancing -->
+                        <path d="M52 85L40 110" stroke="#2196F3" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M68 85L80 110" stroke="#2196F3" stroke-width="8" stroke-linecap="round"/>
+                        <!-- Music notes -->
+                        <text x="15" y="30" fill="#E91E63" font-size="16">&#9835;</text>
+                        <text x="100" y="35" fill="#4CAF50" font-size="16">&#9834;</text>
+                    </svg>
+                    <h4>Dancing Fun</h4>
+                </div>
+                <div class="illustration-card">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Child Exploring with magnifying glass -->
+                        <circle cx="60" cy="35" r="18" fill="#FFD54F"/>
+                        <circle cx="54" cy="32" r="2.5" fill="#333"/>
+                        <circle cx="66" cy="32" r="2.5" fill="#333"/>
+                        <path d="M55 40C55 40 58 44 60 44C62 44 65 40 65 40" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M60 53C45 53 35 63 35 78V105H85V78C85 63 75 53 60 53Z" fill="#4CAF50"/>
+                        <!-- Magnifying glass -->
+                        <circle cx="88" cy="75" r="15" stroke="#FF6B35" stroke-width="4" fill="none"/>
+                        <line x1="78" y1="85" x2="65" y2="98" stroke="#FF6B35" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Butterfly -->
+                        <ellipse cx="92" cy="70" rx="5" ry="8" fill="#E91E63"/>
+                        <ellipse cx="98" cy="70" rx="5" ry="8" fill="#7B2D8E"/>
+                    </svg>
+                    <h4>Exploring Nature</h4>
+                </div>
+                <div class="illustration-card">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Child with Art -->
+                        <circle cx="50" cy="35" r="18" fill="#FFD54F"/>
+                        <circle cx="44" cy="32" r="2.5" fill="#333"/>
+                        <circle cx="56" cy="32" r="2.5" fill="#333"/>
+                        <path d="M45 40C45 40 48 44 50 44C52 44 55 40 55 40" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M50 53C35 53 28 63 28 78V105H72V78C72 63 65 53 50 53Z" fill="#2196F3"/>
+                        <!-- Easel and painting -->
+                        <rect x="75" y="50" width="35" height="45" rx="2" fill="#fff" stroke="#8B4513" stroke-width="2"/>
+                        <!-- Rainbow on canvas -->
+                        <path d="M80 85C80 70 90 60 100 60" stroke="#E53935" stroke-width="3"/>
+                        <path d="M80 82C80 70 88 62 97 62" stroke="#FF6B35" stroke-width="3"/>
+                        <path d="M80 79C80 70 86 64 94 64" stroke="#FFD54F" stroke-width="3"/>
+                        <path d="M80 76C80 70 84 66 91 66" stroke="#4CAF50" stroke-width="3"/>
+                        <path d="M80 73C80 70 82 68 88 68" stroke="#2196F3" stroke-width="3"/>
+                        <!-- Paintbrush in hand -->
+                        <rect x="62" y="75" width="3" height="20" fill="#8B4513"/>
+                        <rect x="60" y="73" width="7" height="5" rx="1" fill="#E91E63"/>
+                    </svg>
+                    <h4>Creative Arts</h4>
                 </div>
             </div>
         </div>
@@ -611,82 +1158,162 @@
     <!-- Activities Section -->
     <section class="activities" id="activities">
         <div class="container">
-            <h2 class="section-title">Fun Activities at KIDSEE</h2>
+            <h2 class="section-title">Our <span>Programs</span></h2>
+            <p class="section-subtitle" style="text-align: center; margin-bottom: 3rem;">Engaging activities designed to spark curiosity and build confidence in every child</p>
             <div class="activities-grid">
                 <div class="activity-card">
-                    <div class="icon">&#9917;</div>
+                    <div class="icon">
+                        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="30" r="12" fill="#FF6B35"/>
+                            <circle cx="30" cy="30" r="6" fill="#fff"/>
+                            <path d="M20 15L40 15" stroke="#4CAF50" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M15 25L45 25" stroke="#2196F3" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="15" cy="45" r="8" fill="#E91E63"/>
+                            <circle cx="45" cy="45" r="8" fill="#7B2D8E"/>
+                        </svg>
+                    </div>
                     <h3>Sports & Games</h3>
-                    <p>Physical activities that build strength, coordination, and teamwork skills.</p>
+                    <p>Physical activities that build strength, coordination, teamwork, and confidence through fun games and friendly play.</p>
                 </div>
                 <div class="activity-card">
-                    <div class="icon">&#127926;</div>
+                    <div class="icon">
+                        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="30" cy="35" rx="15" ry="20" fill="#E91E63"/>
+                            <ellipse cx="30" cy="35" rx="10" ry="14" fill="#fff"/>
+                            <path d="M20 20L25 30M40 20L35 30M25 30H35" stroke="#7B2D8E" stroke-width="2"/>
+                            <text x="30" y="38" text-anchor="middle" fill="#E91E63" font-size="10">&#9834;</text>
+                            <circle cx="15" cy="15" r="5" fill="#FFD54F"/>
+                            <circle cx="45" cy="15" r="5" fill="#4CAF50"/>
+                        </svg>
+                    </div>
                     <h3>Music & Dance</h3>
-                    <p>Express creativity through rhythm, movement, and musical exploration.</p>
+                    <p>Express creativity through rhythm, movement, singing, and musical exploration in joyful dance sessions.</p>
                 </div>
                 <div class="activity-card">
-                    <div class="icon">&#127795;</div>
-                    <h3>Outdoor Activities</h3>
-                    <p>Fresh air adventures that connect children with nature and the outdoors.</p>
+                    <div class="icon">
+                        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="15" r="10" fill="#FFD54F"/>
+                            <path d="M30 25L30 45" stroke="#FFD54F" stroke-width="3"/>
+                            <path d="M10 55C10 55 20 40 30 45C40 50 50 55 50 55" fill="#4CAF50"/>
+                            <ellipse cx="20" cy="40" rx="5" ry="8" fill="#2E7D32"/>
+                            <ellipse cx="40" cy="38" rx="6" ry="10" fill="#2E7D32"/>
+                            <circle cx="15" cy="35" r="3" fill="#E91E63"/>
+                            <circle cx="45" cy="33" r="3" fill="#7B2D8E"/>
+                        </svg>
+                    </div>
+                    <h3>Outdoor Physical Activities</h3>
+                    <p>Fresh air adventures that connect children with nature while developing motor skills and a love for the outdoors.</p>
                 </div>
                 <div class="activity-card">
-                    <div class="icon">&#128270;</div>
-                    <h3>Field Exploration</h3>
-                    <p>Educational trips that spark curiosity and make learning come alive.</p>
+                    <div class="icon">
+                        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="30" r="20" fill="#2196F3" opacity="0.3"/>
+                            <circle cx="30" cy="30" r="10" fill="#2196F3"/>
+                            <path d="M30 20V30L38 35" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M15 50L25 40" stroke="#4CAF50" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M45 50L35 40" stroke="#E91E63" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="10" cy="15" r="5" fill="#FFD54F"/>
+                            <circle cx="50" cy="15" r="5" fill="#7B2D8E"/>
+                        </svg>
+                    </div>
+                    <h3>Field Exploration Days</h3>
+                    <p>Educational trips and nature walks that spark curiosity, encourage questions, and make learning come alive.</p>
                 </div>
                 <div class="activity-card">
-                    <div class="icon">&#127912;</div>
-                    <h3>Creative Arts</h3>
-                    <p>Painting, crafts, and artistic activities that encourage imagination.</p>
+                    <div class="icon">
+                        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="15" width="40" height="35" rx="3" fill="#fff" stroke="#8B4513" stroke-width="2"/>
+                            <circle cx="20" cy="30" r="5" fill="#E91E63"/>
+                            <circle cx="35" cy="28" r="7" fill="#FFD54F"/>
+                            <circle cx="42" cy="40" r="4" fill="#4CAF50"/>
+                            <path d="M15 45L25 35L35 42L45 30" stroke="#2196F3" stroke-width="2" stroke-linecap="round"/>
+                            <rect x="5" y="12" width="10" height="3" fill="#8B4513"/>
+                        </svg>
+                    </div>
+                    <h3>Creative Art Activities</h3>
+                    <p>Painting, crafts, drawing, and artistic activities that encourage imagination, self-expression, and fine motor skills.</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section class="admissions" id="admissions">
+        <div class="container">
+            <h2 class="section-title">Admissions Open!</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 2rem;">Give your child the gift of joyful learning at KIDSEE</p>
+
+            <div class="admissions-highlight">
+                <h3>New Session Starting April 2026</h3>
+                <div class="admissions-details">
+                    <div class="admission-item">
+                        <div class="icon-circle">&#128118;</div>
+                        <h4>Age Group</h4>
+                        <p>2 to 5 Years</p>
+                    </div>
+                    <div class="admission-item">
+                        <div class="icon-circle">&#128197;</div>
+                        <h4>Session Begins</h4>
+                        <p>April 2026</p>
+                    </div>
+                    <div class="admission-item">
+                        <div class="icon-circle">&#127919;</div>
+                        <h4>Limited Seats</h4>
+                        <p>Enroll Early!</p>
+                    </div>
+                </div>
+                <p style="font-size: 1.1rem; opacity: 0.9;">Don't miss this opportunity! Secure your child's spot in our nurturing learning environment.</p>
+            </div>
+
+            <a href="#contact" class="cta-button">Enroll Your Child Now</a>
         </div>
     </section>
 
     <!-- Why Choose Us Section -->
     <section class="why-us" id="why-us">
         <div class="container">
-            <h2 class="section-title">What Makes KIDSEE Special</h2>
+            <h2 class="section-title">What Makes <span>KIDSEE Special</span></h2>
             <div class="features-grid">
                 <div class="feature-item">
                     <div class="check">&#10003;</div>
                     <div>
                         <h4>Safe & Secure Environment</h4>
-                        <p>Your child's safety is our top priority with secure premises and trained supervision.</p>
+                        <p>Your child's safety is our top priority with secure premises and trained supervision at all times.</p>
                     </div>
                 </div>
                 <div class="feature-item">
                     <div class="check">&#10003;</div>
                     <div>
                         <h4>Small Class Sizes</h4>
-                        <p>Individual attention for every child with optimal teacher-to-student ratios.</p>
+                        <p>Individual attention for every child with optimal teacher-to-student ratios for personalized care.</p>
                     </div>
                 </div>
                 <div class="feature-item">
                     <div class="check">&#10003;</div>
                     <div>
                         <h4>Age-Appropriate Curriculum</h4>
-                        <p>Carefully designed activities suited for children aged 2-5 years.</p>
+                        <p>Carefully designed activities suited for children aged 2-5 years, focusing on developmental milestones.</p>
                     </div>
                 </div>
                 <div class="feature-item">
                     <div class="check">&#10003;</div>
                     <div>
                         <h4>Regular Parent Updates</h4>
-                        <p>Stay connected with your child's progress through regular communication.</p>
+                        <p>Stay connected with your child's progress through regular communication and parent-teacher meetings.</p>
                     </div>
                 </div>
                 <div class="feature-item">
                     <div class="check">&#10003;</div>
                     <div>
                         <h4>Nutritious Snacks</h4>
-                        <p>Healthy and hygienic food options to keep little ones energized.</p>
+                        <p>Healthy and hygienic food options to keep little ones energized throughout their learning day.</p>
                     </div>
                 </div>
                 <div class="feature-item">
                     <div class="check">&#10003;</div>
                     <div>
                         <h4>Convenient Location</h4>
-                        <p>Easy to reach location in Panchudanga, Adra with ample parking space.</p>
+                        <p>Easy to reach location at Chhatna More, Ram Mandir Road, Adra with ample space for activities.</p>
                     </div>
                 </div>
             </div>
@@ -698,13 +1325,13 @@
         <div class="container">
             <div class="contact-info">
                 <h2 class="section-title">Get In Touch</h2>
-                <p style="margin-bottom: 2rem;">Have questions? Want to visit our playschool? Contact us today!</p>
+                <p class="contact-intro">Have questions? Want to visit our playschool? We'd love to hear from you! Contact us today to learn more about KIDSEE or to schedule a visit.</p>
 
                 <div class="contact-item">
                     <div class="icon">&#128205;</div>
                     <div>
                         <h4>Our Location</h4>
-                        <p>Beside Church, Panchudanga<br>Adra 723121</p>
+                        <p>Chhatna More, Ram Mandir Road<br>Adra 723121</p>
                     </div>
                 </div>
 
@@ -713,9 +1340,17 @@
                     <div>
                         <h4>Call Us</h4>
                         <p>
-                            <a href="tel:+918293972389">+91 82939 72389</a><br>
-                            <a href="tel:+917001342688">+91 70013 42688</a>
+                            <a href="tel:+918293972389">+91-8293972389</a><br>
+                            <a href="tel:+919064967778">+91-9064967778</a>
                         </p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon">&#127760;</div>
+                    <div>
+                        <h4>Visit Our Website</h4>
+                        <a href="https://www.kidseein.netlify.app" class="website-link" target="_blank">www.kidseein.netlify.app</a>
                     </div>
                 </div>
 
@@ -729,7 +1364,7 @@
             </div>
 
             <div class="contact-form">
-                <h3>Enquiry Form</h3>
+                <h3>Admission Enquiry Form</h3>
                 <form name="admission-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
                     <input type="hidden" name="form-name" value="admission-enquiry">
                     <p hidden>
@@ -737,15 +1372,15 @@
                     </p>
                     <div class="form-group">
                         <label for="parent-name">Parent's Name</label>
-                        <input type="text" id="parent-name" name="parent-name" required>
+                        <input type="text" id="parent-name" name="parent-name" placeholder="Enter your full name" required>
                     </div>
                     <div class="form-group">
                         <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" name="phone" required>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
                     </div>
                     <div class="form-group">
                         <label for="child-name">Child's Name</label>
-                        <input type="text" id="child-name" name="child-name" required>
+                        <input type="text" id="child-name" name="child-name" placeholder="Enter your child's name" required>
                     </div>
                     <div class="form-group">
                         <label for="child-age">Child's Age</label>
@@ -769,8 +1404,15 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 KIDSEE - The Child Care. All rights reserved.</p>
-        <p>Where Every Child's Journey Begins</p>
+        <div class="footer-content">
+            <div class="footer-logo">KIDSEE <span>The Child Care</span></div>
+            <p class="footer-tagline">Where Every Child's Journey Begins with Joy!</p>
+            <div class="social-cta">
+                <a href="#contact">Contact Us Today</a>
+            </div>
+            <p>&copy; 2026 KIDSEE - The Child Care. All rights reserved.</p>
+            <p>Chhatna More, Ram Mandir Road, Adra 723121</p>
+        </div>
     </footer>
 
     <script>
